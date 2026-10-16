@@ -1379,6 +1379,10 @@ class _InterpretNamespace:
         """Synastry Interpretation (POST /interpret/synastry)"""
         return self._client.request("POST", "/interpret/synastry", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def tarot(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Tarot Spread Reading (POST /interpret/tarot)"""
+        return self._client.request("POST", "/interpret/tarot", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def transits(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Transits Interpretation (POST /interpret/transits)"""
         return self._client.request("POST", "/interpret/transits", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1736,6 +1740,10 @@ class _NumerologyNamespace:
         """Challenge Cycles (chaldean) (POST /numerology/chaldean/challenge)"""
         return self._client.request("POST", "/numerology/chaldean/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def chaldean_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (chaldean) (POST /numerology/chaldean/chart)"""
+        return self._client.request("POST", "/numerology/chaldean/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def chaldean_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (chaldean) (POST /numerology/chaldean/expression)"""
         return self._client.request("POST", "/numerology/chaldean/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1775,6 +1783,10 @@ class _NumerologyNamespace:
     def kabbalistic_challenge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Challenge Cycles (kabbalistic) (POST /numerology/kabbalistic/challenge)"""
         return self._client.request("POST", "/numerology/kabbalistic/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def kabbalistic_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (kabbalistic) (POST /numerology/kabbalistic/chart)"""
+        return self._client.request("POST", "/numerology/kabbalistic/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def kabbalistic_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (kabbalistic) (POST /numerology/kabbalistic/expression)"""
@@ -1816,6 +1828,10 @@ class _NumerologyNamespace:
         """Challenge Cycles (kabbalistic-strict) (POST /numerology/kabbalistic-strict/challenge)"""
         return self._client.request("POST", "/numerology/kabbalistic-strict/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def kabbalistic_strict_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (kabbalistic-strict) (POST /numerology/kabbalistic-strict/chart)"""
+        return self._client.request("POST", "/numerology/kabbalistic-strict/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def kabbalistic_strict_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (kabbalistic-strict) (POST /numerology/kabbalistic-strict/expression)"""
         return self._client.request("POST", "/numerology/kabbalistic-strict/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1856,6 +1872,10 @@ class _NumerologyNamespace:
         """Challenge Cycles (pythagorean) (POST /numerology/pythagorean/challenge)"""
         return self._client.request("POST", "/numerology/pythagorean/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def pythagorean_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (pythagorean) (POST /numerology/pythagorean/chart)"""
+        return self._client.request("POST", "/numerology/pythagorean/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def pythagorean_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (pythagorean) (POST /numerology/pythagorean/expression)"""
         return self._client.request("POST", "/numerology/pythagorean/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1895,6 +1915,10 @@ class _NumerologyNamespace:
     def vedic_challenge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Challenge Cycles (vedic) (POST /numerology/vedic/challenge)"""
         return self._client.request("POST", "/numerology/vedic/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def vedic_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (vedic) (POST /numerology/vedic/chart)"""
+        return self._client.request("POST", "/numerology/vedic/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def vedic_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (vedic) (POST /numerology/vedic/expression)"""
@@ -2633,6 +2657,10 @@ class _TarotNamespace:
     def __init__(self, client: Astroway) -> None:
         self._client = client
 
+    def decks_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Tarot: Decks and Card Art (GET /tarot/decks)"""
+        return self._client.request("GET", "/tarot/decks", params=params, headers=headers)
+
     def lenormand_cards_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
         """Lenormand: All Cards (GET /tarot/lenormand/cards)"""
         return self._client.request("GET", "/tarot/lenormand/cards", params=params, headers=headers)
@@ -3329,6 +3357,10 @@ class _VedicNamespace:
     def kp_transit_kp(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """KP: Transit positions (POST /vedic/kp/transit-kp)"""
         return self._client.request("POST", "/vedic/kp/transit-kp", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def kundli(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Kundli (one call) (POST /vedic/kundli)"""
+        return self._client.request("POST", "/vedic/kundli", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def lal_kitab_blind_house(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lal Kitab: Blind houses (Andha bhava) (POST /vedic/lal-kitab/blind-house)"""
@@ -5259,6 +5291,10 @@ class _InterpretAsyncNamespace:
         """Synastry Interpretation (POST /interpret/synastry)"""
         return await self._client.request("POST", "/interpret/synastry", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def tarot(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Tarot Spread Reading (POST /interpret/tarot)"""
+        return await self._client.request("POST", "/interpret/tarot", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def transits(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Transits Interpretation (POST /interpret/transits)"""
         return await self._client.request("POST", "/interpret/transits", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5616,6 +5652,10 @@ class _NumerologyAsyncNamespace:
         """Challenge Cycles (chaldean) (POST /numerology/chaldean/challenge)"""
         return await self._client.request("POST", "/numerology/chaldean/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def chaldean_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (chaldean) (POST /numerology/chaldean/chart)"""
+        return await self._client.request("POST", "/numerology/chaldean/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def chaldean_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (chaldean) (POST /numerology/chaldean/expression)"""
         return await self._client.request("POST", "/numerology/chaldean/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5655,6 +5695,10 @@ class _NumerologyAsyncNamespace:
     async def kabbalistic_challenge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Challenge Cycles (kabbalistic) (POST /numerology/kabbalistic/challenge)"""
         return await self._client.request("POST", "/numerology/kabbalistic/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def kabbalistic_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (kabbalistic) (POST /numerology/kabbalistic/chart)"""
+        return await self._client.request("POST", "/numerology/kabbalistic/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def kabbalistic_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (kabbalistic) (POST /numerology/kabbalistic/expression)"""
@@ -5696,6 +5740,10 @@ class _NumerologyAsyncNamespace:
         """Challenge Cycles (kabbalistic-strict) (POST /numerology/kabbalistic-strict/challenge)"""
         return await self._client.request("POST", "/numerology/kabbalistic-strict/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def kabbalistic_strict_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (kabbalistic-strict) (POST /numerology/kabbalistic-strict/chart)"""
+        return await self._client.request("POST", "/numerology/kabbalistic-strict/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def kabbalistic_strict_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (kabbalistic-strict) (POST /numerology/kabbalistic-strict/expression)"""
         return await self._client.request("POST", "/numerology/kabbalistic-strict/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5736,6 +5784,10 @@ class _NumerologyAsyncNamespace:
         """Challenge Cycles (pythagorean) (POST /numerology/pythagorean/challenge)"""
         return await self._client.request("POST", "/numerology/pythagorean/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def pythagorean_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (pythagorean) (POST /numerology/pythagorean/chart)"""
+        return await self._client.request("POST", "/numerology/pythagorean/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def pythagorean_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (pythagorean) (POST /numerology/pythagorean/expression)"""
         return await self._client.request("POST", "/numerology/pythagorean/expression", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5775,6 +5827,10 @@ class _NumerologyAsyncNamespace:
     async def vedic_challenge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Challenge Cycles (vedic) (POST /numerology/vedic/challenge)"""
         return await self._client.request("POST", "/numerology/vedic/challenge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def vedic_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Core Numbers Chart (vedic) (POST /numerology/vedic/chart)"""
+        return await self._client.request("POST", "/numerology/vedic/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def vedic_expression(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Expression / Destiny (vedic) (POST /numerology/vedic/expression)"""
@@ -6513,6 +6569,10 @@ class _TarotAsyncNamespace:
     def __init__(self, client: AsyncAstroway) -> None:
         self._client = client
 
+    async def decks_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Tarot: Decks and Card Art (GET /tarot/decks)"""
+        return await self._client.request("GET", "/tarot/decks", params=params, headers=headers)
+
     async def lenormand_cards_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
         """Lenormand: All Cards (GET /tarot/lenormand/cards)"""
         return await self._client.request("GET", "/tarot/lenormand/cards", params=params, headers=headers)
@@ -7209,6 +7269,10 @@ class _VedicAsyncNamespace:
     async def kp_transit_kp(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """KP: Transit positions (POST /vedic/kp/transit-kp)"""
         return await self._client.request("POST", "/vedic/kp/transit-kp", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def kundli(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Kundli (one call) (POST /vedic/kundli)"""
+        return await self._client.request("POST", "/vedic/kundli", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def lal_kitab_blind_house(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lal Kitab: Blind houses (Andha bhava) (POST /vedic/lal-kitab/blind-house)"""

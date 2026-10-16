@@ -93,3 +93,13 @@ def test_spec_carries_the_bodies_corrected_in_2_206_5() -> None:
     assert ref("/business/team-compatibility").endswith("/TeamCompatibility")
     assert ref("/horary/planetary-hours").endswith("/HoraryPlanetaryHours")
     assert ref("/mcp/multi-chart-context").endswith("/McpMultiChart")
+
+
+def test_snapshot_carries_the_paths_added_up_to_2_239_0() -> None:
+    """Resync 2026-10-08: tarot reading and decks, kundli, five numerology charts."""
+    from astroway import _namespaces
+    for path in ("/interpret/tarot", "/tarot/decks", "/vedic/kundli", "/numerology/pythagorean/chart", "/numerology/kabbalistic-strict/chart"):
+        assert path in SPEC["paths"], path
+    src = open(_namespaces.__file__, encoding="utf-8").read()
+    for name in ("def tarot(", "def decks_get(", "def kundli(", "def pythagorean_chart(", "def kabbalistic_strict_chart("):
+        assert name in src, name
