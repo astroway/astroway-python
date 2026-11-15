@@ -145,6 +145,27 @@ print(result.texts["sun.aries"].body)
 print(result.missing)  # keys with no text in "uk"; no fallback to another language
 ```
 
+### Chart image (SVG)
+
+```python
+chart = aw.chart.compute(BirthData(date="1990-07-14", time="14:30:00", timezone_offset=3, latitude=50.45, longitude=30.52))
+wheel = aw.render.wheel_western({"chart": chart, "options": {"theme": "css"}})   # 1 credit: draws the chart you hold
+grid = aw.render.aspect_grid({"chart": chart})
+bi = aw.render.bi_wheel({"natal": {"chart": chart}, "outer": {"chart": partner_chart}, "options": {"crossAspects": True}})
+print(wheel["svg"][:60])
+```
+
+`theme: "css"` paints colours as CSS variables (`--aw-ring`, `--aw-fg`...) and adds stable `aw-*` classes, so an SVG inlined into your page takes its colours. The four Western wheels take `labels` (`asc`, `dsc`, `mc`, `ic`, `title`, `desc` and per-body names under `bodies`) for your own language; `crossAspects` on the bi-wheel draws the aspects between the two charts. `{"chart": ...}` is a `/chart` response passed as is, accepted by `wheel_western`, `aspect_grid` and `bi_wheel`. From birth data instead, `aw.render.wheel_western({**birth, "options": {...}})` computes the chart too (10 credits). The options are passed through as a dict, so any value the API accepts works here. Docs: https://api.astroway.info/en/products/svg-charts/
+
+### Key and balance
+
+```python
+info = aw.auth.keys.me()  # free, no credits
+print(info["plan"], info["credits_remaining"], info["period_end"])
+```
+
+An unmetered key returns null credits and `unlimited: True`.
+
 ### White-label PDF report
 
 `/reports/*` endpoints accept an inline `whitelabel` object (the `BrandingObject`

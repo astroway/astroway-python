@@ -671,6 +671,10 @@ class _EsotericNamespace:
         """Dream Symbol Dictionary (GET /esoteric/dreams)"""
         return self._client.request("GET", "/esoteric/dreams", params=params, headers=headers)
 
+    def dreams_journal(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dream Journal Analysis (POST /esoteric/dreams/journal)"""
+        return self._client.request("POST", "/esoteric/dreams/journal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def dreams_recurring_themes_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
         """Recurring Dream Themes (GET /esoteric/dreams/recurring-themes)"""
         return self._client.request("GET", "/esoteric/dreams/recurring-themes", params=params, headers=headers)
@@ -850,6 +854,27 @@ class _GauquelinSectorsNamespace:
     def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Gauquelin Sectors (POST /gauquelin-sectors)"""
         return self._client.request("POST", "/gauquelin-sectors", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+
+class _GeoNamespace:
+    """Sync namespace for `geo.*` endpoints."""
+
+    __slots__ = ("_client",)
+
+    def __init__(self, client: Astroway) -> None:
+        self._client = client
+
+    def reverse_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Nearest place to coordinates (GET /geo/reverse)"""
+        return self._client.request("GET", "/geo/reverse", params=params, headers=headers)
+
+    def search_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Place search (GET /geo/search)"""
+        return self._client.request("GET", "/geo/search", params=params, headers=headers)
+
+    def timezone_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Time zone and UTC offset at a point (GET /geo/timezone)"""
+        return self._client.request("GET", "/geo/timezone", params=params, headers=headers)
 
 
 class _GeodeticNamespace:
@@ -1325,6 +1350,10 @@ class _IchingNamespace:
         """By Question (POST /iching/by-question)"""
         return self._client.request("POST", "/iching/by-question", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def compatibility(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hexagram Compatibility (POST /iching/compatibility)"""
+        return self._client.request("POST", "/iching/compatibility", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """I Ching Hexagram (DEPRECATED: use /iching/throw-coins) (POST /iching)"""
         return self._client.request("POST", "/iching", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1333,13 +1362,33 @@ class _IchingNamespace:
         """Daily I Ching (POST /iching/daily)"""
         return self._client.request("POST", "/iching/daily", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def plum_blossom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Plum Blossom (Mei Hua) Cast (POST /iching/plum-blossom)"""
+        return self._client.request("POST", "/iching/plum-blossom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def reading(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """I Ching Reading (Legge text) (POST /iching/reading)"""
+        return self._client.request("POST", "/iching/reading", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def throw_coins(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Throw Coins (POST /iching/throw-coins)"""
         return self._client.request("POST", "/iching/throw-coins", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def trigram_analysis(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Trigram Analysis (POST /iching/trigram-analysis)"""
+        return self._client.request("POST", "/iching/trigram-analysis", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def trigrams_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """The Eight Trigrams (GET /iching/trigrams)"""
+        return self._client.request("GET", "/iching/trigrams", params=params, headers=headers)
+
     def with_changing_lines(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """With Changing Lines (POST /iching/with-changing-lines)"""
         return self._client.request("POST", "/iching/with-changing-lines", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def yearly(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yearly Hexagram (POST /iching/yearly)"""
+        return self._client.request("POST", "/iching/yearly", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _IngressesNamespace:
@@ -1772,6 +1821,10 @@ class _NumerologyNamespace:
         """Soul Urge / Heart's Desire (chaldean) (POST /numerology/chaldean/soul-urge)"""
         return self._client.request("POST", "/numerology/chaldean/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def house_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """House number numerology (POST /numerology/house-number)"""
+        return self._client.request("POST", "/numerology/house-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def kabbalistic_balance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Balance (kabbalistic) (POST /numerology/kabbalistic/balance)"""
         return self._client.request("POST", "/numerology/kabbalistic/balance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1860,6 +1913,18 @@ class _NumerologyNamespace:
         """Soul Urge / Heart's Desire (kabbalistic-strict) (POST /numerology/kabbalistic-strict/soul-urge)"""
         return self._client.request("POST", "/numerology/kabbalistic-strict/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def lo_shu_grid(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lo Shu grid (POST /numerology/lo-shu-grid)"""
+        return self._client.request("POST", "/numerology/lo-shu-grid", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def mobile_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Mobile number numerology (POST /numerology/mobile-number)"""
+        return self._client.request("POST", "/numerology/mobile-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def name_correction(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Name correction (Chaldean and Cheiro) (POST /numerology/name-correction)"""
+        return self._client.request("POST", "/numerology/name-correction", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def pythagorean_balance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Balance (pythagorean) (POST /numerology/pythagorean/balance)"""
         return self._client.request("POST", "/numerology/pythagorean/balance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -1947,6 +2012,10 @@ class _NumerologyNamespace:
     def vedic_soul_urge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Soul Urge / Heart's Desire (vedic) (POST /numerology/vedic/soul-urge)"""
         return self._client.request("POST", "/numerology/vedic/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def vehicle_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vehicle number numerology (POST /numerology/vehicle-number)"""
+        return self._client.request("POST", "/numerology/vehicle-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _PalmistryNamespace:
@@ -2346,6 +2415,10 @@ class _RenderNamespace:
         """Tri-Wheel (SVG) (POST /render/tri-wheel)"""
         return self._client.request("POST", "/render/tri-wheel", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def vastu(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vastu overlay SVG (POST /render/vastu)"""
+        return self._client.request("POST", "/render/vastu", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def wheel_vedic_east(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Vedic Wheel: East Indian (SVG) (POST /render/wheel-vedic-east)"""
         return self._client.request("POST", "/render/wheel-vedic-east", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -2391,6 +2464,10 @@ class _ReportsNamespace:
         """AI Year-Ahead Narrative (POST /reports/ai/year-ahead-narrative)"""
         return self._client.request("POST", "/reports/ai/year-ahead-narrative", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def bazi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate BaZi Report (PDF or HTML) (POST /reports/bazi)"""
+        return self._client.request("POST", "/reports/bazi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def business(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Business Astrology Report (PDF or HTML) (POST /reports/business)"""
         return self._client.request("POST", "/reports/business", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -2402,6 +2479,10 @@ class _ReportsNamespace:
     def child(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Child Astrology Report (PDF or HTML) (POST /reports/child)"""
         return self._client.request("POST", "/reports/child", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def chinese_year(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Chinese Year Forecast (PDF or HTML) (POST /reports/chinese-year)"""
+        return self._client.request("POST", "/reports/chinese-year", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def gemstone(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Gemstone Report (PDF or HTML) (POST /reports/gemstone)"""
@@ -2418,6 +2499,10 @@ class _ReportsNamespace:
     def human_design(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Human Design Report (PDF or HTML) (POST /reports/human-design)"""
         return self._client.request("POST", "/reports/human-design", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def kundli_matching(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Kundli Matching Report (PDF or HTML) (POST /reports/kundli-matching)"""
+        return self._client.request("POST", "/reports/kundli-matching", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def lal_kitab(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Lal Kitab Report (PDF or HTML) (POST /reports/lal-kitab)"""
@@ -2439,6 +2524,10 @@ class _ReportsNamespace:
         """Generate Natal Report (PDF or HTML) (POST /reports/natal)"""
         return self._client.request("POST", "/reports/natal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def numerology(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Numerology Report (PDF or HTML) (POST /reports/numerology)"""
+        return self._client.request("POST", "/reports/numerology", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def relocation(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Relocation Report (PDF or HTML) (POST /reports/relocation)"""
         return self._client.request("POST", "/reports/relocation", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -2458,6 +2547,10 @@ class _ReportsNamespace:
     def transit_yearly(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Year-Ahead Transit (PDF or HTML) (POST /reports/transit-yearly)"""
         return self._client.request("POST", "/reports/transit-yearly", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def vastu(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Vastu Report (PDF or HTML) (POST /reports/vastu)"""
+        return self._client.request("POST", "/reports/vastu", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def vedic_kundli(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Vedic Kundli (PDF or HTML) (POST /reports/vedic-kundli)"""
@@ -2485,13 +2578,25 @@ class _RunesNamespace:
     def __init__(self, client: Astroway) -> None:
         self._client = client
 
+    def bind_rune(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Bind Rune (POST /runes/bind-rune)"""
+        return self._client.request("POST", "/runes/bind-rune", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def by_zodiac(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Rune by Zodiac (POST /runes/by-zodiac)"""
         return self._client.request("POST", "/runes/by-zodiac", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def calendar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Runic Calendar (runstaff) (POST /runes/calendar)"""
+        return self._client.request("POST", "/runes/calendar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Elder Futhark List (POST /runes)"""
         return self._client.request("POST", "/runes", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def five(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Five-Rune Cross (POST /runes/five)"""
+        return self._client.request("POST", "/runes/five", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def nine(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """9-Rune Cast (POST /runes/nine)"""
@@ -2665,6 +2770,10 @@ class _TarotNamespace:
         """Lenormand: All Cards (GET /tarot/lenormand/cards)"""
         return self._client.request("GET", "/tarot/lenormand/cards", params=params, headers=headers)
 
+    def lenormand_combination(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lenormand: Pair Combination (POST /tarot/lenormand/combination)"""
+        return self._client.request("POST", "/tarot/lenormand/combination", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def lenormand_daily(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Daily Cards (POST /tarot/lenormand/daily)"""
         return self._client.request("POST", "/tarot/lenormand/daily", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -2676,6 +2785,10 @@ class _TarotNamespace:
     def lenormand_draw_celtic_cross_lenormand(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Celtic Cross (POST /tarot/lenormand/draw/celtic-cross-lenormand)"""
         return self._client.request("POST", "/tarot/lenormand/draw/celtic-cross-lenormand", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def lenormand_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lenormand: Custom Line (POST /tarot/lenormand/draw/custom)"""
+        return self._client.request("POST", "/tarot/lenormand/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def lenormand_draw_grand_tableau(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Grand Tableau (POST /tarot/lenormand/draw/grand-tableau)"""
@@ -2724,6 +2837,10 @@ class _TarotNamespace:
     def marseille_draw_cross(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Marseille: Tirage Réduit (Jodorowsky Reduced Cross) (POST /tarot/marseille/draw/cross)"""
         return self._client.request("POST", "/tarot/marseille/draw/cross", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def marseille_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Marseille: Custom Spread (POST /tarot/marseille/draw/custom)"""
+        return self._client.request("POST", "/tarot/marseille/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def marseille_draw_decision(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Marseille: Yes/No (POST /tarot/marseille/draw/decision)"""
@@ -2812,6 +2929,10 @@ class _TarotNamespace:
     def rider_waite_draw_chakra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """RWS: Chakra (POST /tarot/rider-waite/draw/chakra)"""
         return self._client.request("POST", "/tarot/rider-waite/draw/chakra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def rider_waite_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """RWS: Custom Spread (POST /tarot/rider-waite/draw/custom)"""
+        return self._client.request("POST", "/tarot/rider-waite/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def rider_waite_draw_decision(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """RWS: Yes/No (POST /tarot/rider-waite/draw/decision)"""
@@ -2950,6 +3071,39 @@ class _TranslateNamespace:
         return self._client.request("GET", "/translate/languages", params=params, headers=headers)
 
 
+class _VastuNamespace:
+    """Sync namespace for `vastu.*` endpoints."""
+
+    __slots__ = ("_client",)
+
+    def __init__(self, client: Astroway) -> None:
+        self._client = client
+
+    def directions(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """The eight directions (POST /vastu/directions)"""
+        return self._client.request("POST", "/vastu/directions", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def entrance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Main door pada and its result (POST /vastu/entrance)"""
+        return self._client.request("POST", "/vastu/entrance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def mandala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vastu Purusha Mandala (81 padas) (POST /vastu/mandala)"""
+        return self._client.request("POST", "/vastu/mandala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def plan(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Floor plan to verdicts (POST /vastu/plan)"""
+        return self._client.request("POST", "/vastu/plan", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def rooms(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Room placement and score (POST /vastu/rooms)"""
+        return self._client.request("POST", "/vastu/rooms", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def zones(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """The 8, 16 or 32 zones (POST /vastu/zones)"""
+        return self._client.request("POST", "/vastu/zones", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+
 class _VedicNamespace:
     """Sync namespace for `vedic.*` endpoints."""
 
@@ -2958,9 +3112,37 @@ class _VedicNamespace:
     def __init__(self, client: Astroway) -> None:
         self._client = client
 
+    def ashtakavarga_prastara(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Ashtakavarga: Prastara (contributor table) (POST /vedic/ashtakavarga/prastara)"""
+        return self._client.request("POST", "/vedic/ashtakavarga/prastara", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def ashtakavarga_shodhana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Ashtakavarga: Trikona and Ekadhipatya shodhana, pinda (POST /vedic/ashtakavarga/shodhana)"""
+        return self._client.request("POST", "/vedic/ashtakavarga/shodhana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def bhavabala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Bhava Bala: house strength (POST /vedic/bhavabala)"""
         return self._client.request("POST", "/vedic/bhavabala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def calendar_festivals(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: festivals for a year and place (POST /vedic/calendar/festivals)"""
+        return self._client.request("POST", "/vedic/calendar/festivals", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def calendar_months(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: lunar months, adhika and kshaya, eras (POST /vedic/calendar/months)"""
+        return self._client.request("POST", "/vedic/calendar/months", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def calendar_regional_date(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Regional calendar: convert a Gregorian date (POST /vedic/calendar/regional/date)"""
+        return self._client.request("POST", "/vedic/calendar/regional/date", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def calendar_regional_months(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Regional calendar: month boundaries for a year (POST /vedic/calendar/regional/months)"""
+        return self._client.request("POST", "/vedic/calendar/regional/months", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def calendar_vrats(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: vrats (Ekadashi with parana, Pradosh, Sankashti, Purnima, Amavasya, Masik Shivaratri) (POST /vedic/calendar/vrats)"""
+        return self._client.request("POST", "/vedic/calendar/vrats", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def compatibility_ashtakoot(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Ashtakoot Guna Milan (8-fold 36-point) (POST /vedic/compatibility/ashtakoot)"""
@@ -2970,9 +3152,25 @@ class _VedicNamespace:
         """Compatibility: Bhrigu-match (7H placement) (POST /vedic/compatibility/bhrigu-match)"""
         return self._client.request("POST", "/vedic/compatibility/bhrigu-match", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def compatibility_bulk(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: bulk matching (1 against up to 100) (POST /vedic/compatibility/bulk)"""
+        return self._client.request("POST", "/vedic/compatibility/bulk", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_couple_report(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: unified couple report (POST /vedic/compatibility/couple-report)"""
+        return self._client.request("POST", "/vedic/compatibility/couple-report", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_dasha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: Dasha (concurrent Vimshottari) (POST /vedic/compatibility/dasha)"""
+        return self._client.request("POST", "/vedic/compatibility/dasha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def compatibility_dashakoota(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Dashakoota (10-fold 39-point) (POST /vedic/compatibility/dashakoota)"""
         return self._client.request("POST", "/vedic/compatibility/dashakoota", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_dosha_cancellation(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: dosha cancellation (Mangal, Nadi, Bhakoot) (POST /vedic/compatibility/dosha-cancellation)"""
+        return self._client.request("POST", "/vedic/compatibility/dosha-cancellation", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def compatibility_full(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Parashara full report (POST /vedic/compatibility/full)"""
@@ -2985,6 +3183,30 @@ class _VedicNamespace:
     def compatibility_manglik_check(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Manglik check (single chart) (POST /vedic/compatibility/manglik-check)"""
         return self._client.request("POST", "/vedic/compatibility/manglik-check", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_navamsa(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: Navamsa (D9) (POST /vedic/compatibility/navamsa)"""
+        return self._client.request("POST", "/vedic/compatibility/navamsa", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_porutham(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: South Indian 10 factors (POST /vedic/compatibility/porutham)"""
+        return self._client.request("POST", "/vedic/compatibility/porutham", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_porutham_mahendra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Mahendram (POST /vedic/compatibility/porutham/mahendra)"""
+        return self._client.request("POST", "/vedic/compatibility/porutham/mahendra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_porutham_rajju(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Rajju (POST /vedic/compatibility/porutham/rajju)"""
+        return self._client.request("POST", "/vedic/compatibility/porutham/rajju", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_porutham_stree_deergha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Stree Deergham (POST /vedic/compatibility/porutham/stree-deergha)"""
+        return self._client.request("POST", "/vedic/compatibility/porutham/stree-deergha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def compatibility_porutham_vedha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Vedhai (POST /vedic/compatibility/porutham/vedha)"""
+        return self._client.request("POST", "/vedic/compatibility/porutham/vedha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def dashas_ashtottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Ashtottari Antardasha (POST /vedic/dashas/ashtottari/antar)"""
@@ -3026,6 +3248,26 @@ class _VedicNamespace:
         """Dashas: Chara Sookshmadasha (POST /vedic/dashas/chara/sookshma)"""
         return self._client.request("POST", "/vedic/dashas/chara/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def dashas_dwadashottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Antardasha (POST /vedic/dashas/dwadashottari/antar)"""
+        return self._client.request("POST", "/vedic/dashas/dwadashottari/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_dwadashottari_maha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Mahadasha (POST /vedic/dashas/dwadashottari/maha)"""
+        return self._client.request("POST", "/vedic/dashas/dwadashottari/maha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_dwadashottari_prana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Pranadasha (POST /vedic/dashas/dwadashottari/prana)"""
+        return self._client.request("POST", "/vedic/dashas/dwadashottari/prana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_dwadashottari_pratyantar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Pratyantardasha (POST /vedic/dashas/dwadashottari/pratyantar)"""
+        return self._client.request("POST", "/vedic/dashas/dwadashottari/pratyantar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_dwadashottari_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Sookshmadasha (POST /vedic/dashas/dwadashottari/sookshma)"""
+        return self._client.request("POST", "/vedic/dashas/dwadashottari/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def dashas_kalachakra_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Kalachakra Antardasha (POST /vedic/dashas/kalachakra/antar)"""
         return self._client.request("POST", "/vedic/dashas/kalachakra/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -3045,6 +3287,26 @@ class _VedicNamespace:
     def dashas_kalachakra_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Kalachakra Sookshmadasha (POST /vedic/dashas/kalachakra/sookshma)"""
         return self._client.request("POST", "/vedic/dashas/kalachakra/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_panchottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Antardasha (POST /vedic/dashas/panchottari/antar)"""
+        return self._client.request("POST", "/vedic/dashas/panchottari/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_panchottari_maha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Mahadasha (POST /vedic/dashas/panchottari/maha)"""
+        return self._client.request("POST", "/vedic/dashas/panchottari/maha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_panchottari_prana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Pranadasha (POST /vedic/dashas/panchottari/prana)"""
+        return self._client.request("POST", "/vedic/dashas/panchottari/prana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_panchottari_pratyantar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Pratyantardasha (POST /vedic/dashas/panchottari/pratyantar)"""
+        return self._client.request("POST", "/vedic/dashas/panchottari/pratyantar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def dashas_panchottari_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Sookshmadasha (POST /vedic/dashas/panchottari/sookshma)"""
+        return self._client.request("POST", "/vedic/dashas/panchottari/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def dashas_shatabdika_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Shatabdika Antardasha (POST /vedic/dashas/shatabdika/antar)"""
@@ -3343,7 +3605,7 @@ class _VedicNamespace:
         return self._client.request("POST", "/vedic/kp/ruling-planets", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def kp_significators(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
-        """KP: Significators (primary/secondary/tertiary) (POST /vedic/kp/significators)"""
+        """KP: Significators (four levels) (POST /vedic/kp/significators)"""
         return self._client.request("POST", "/vedic/kp/significators", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def kp_sub_lords(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
@@ -3434,6 +3696,10 @@ class _VedicNamespace:
         """Muhurat: Marriage (Vivah) (POST /vedic/muhurat/marriage)"""
         return self._client.request("POST", "/vedic/muhurat/marriage", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def muhurat_month(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Muhurat: month view for one ceremony (POST /vedic/muhurat/month)"""
+        return self._client.request("POST", "/vedic/muhurat/month", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def muhurat_name_change(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Muhurat: Name change (POST /vedic/muhurat/name-change)"""
         return self._client.request("POST", "/vedic/muhurat/name-change", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -3458,13 +3724,33 @@ class _VedicNamespace:
         """Muhurat: Vehicle purchase (POST /vedic/muhurat/vehicle-purchase)"""
         return self._client.request("POST", "/vedic/muhurat/vehicle-purchase", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def panchang_chandra_bala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandra Bala for a person (POST /vedic/panchang/chandra-bala)"""
+        return self._client.request("POST", "/vedic/panchang/chandra-bala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def panchang_chandrashtama(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandrashtama for a person (POST /vedic/panchang/chandrashtama)"""
+        return self._client.request("POST", "/vedic/panchang/chandrashtama", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def panchang_chandrashtama_day(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandrashtama of the day (POST /vedic/panchang/chandrashtama/day)"""
+        return self._client.request("POST", "/vedic/panchang/chandrashtama/day", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def panchang_choghadia(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Choghadia (POST /vedic/panchang/choghadia)"""
         return self._client.request("POST", "/vedic/panchang/choghadia", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def panchang_disha_shool(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Disha Shool (POST /vedic/panchang/disha-shool)"""
+        return self._client.request("POST", "/vedic/panchang/disha-shool", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def panchang_full(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: full (POST /vedic/panchang/full)"""
         return self._client.request("POST", "/vedic/panchang/full", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def panchang_gowri(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Gowri Panchangam (Gowri Nalla Neram) (POST /vedic/panchang/gowri)"""
+        return self._client.request("POST", "/vedic/panchang/gowri", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def panchang_hora(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Hora (POST /vedic/panchang/hora)"""
@@ -3478,9 +3764,17 @@ class _VedicNamespace:
         """Panchang: Nakshatra of Day (POST /vedic/panchang/nakshatra-of-day)"""
         return self._client.request("POST", "/vedic/panchang/nakshatra-of-day", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def panchang_pancha_pakshi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Pancha Pakshi (five birds) (POST /vedic/panchang/pancha-pakshi)"""
+        return self._client.request("POST", "/vedic/panchang/pancha-pakshi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def panchang_rahu_kaal(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Rahu Kaal block (POST /vedic/panchang/rahu-kaal)"""
         return self._client.request("POST", "/vedic/panchang/rahu-kaal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def panchang_tara_bala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Tara Bala for a person (POST /vedic/panchang/tara-bala)"""
+        return self._client.request("POST", "/vedic/panchang/tara-bala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def panchang_tithi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Tithi (POST /vedic/panchang/tithi)"""
@@ -3489,6 +3783,38 @@ class _VedicNamespace:
     def panchang_yoga(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Yoga (POST /vedic/panchang/yoga)"""
         return self._client.request("POST", "/vedic/panchang/yoga", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def prashna_analysis(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: yes/no indicators (POST /vedic/prashna/analysis)"""
+        return self._client.request("POST", "/vedic/prashna/analysis", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def prashna_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: chart of the question (POST /vedic/prashna/chart)"""
+        return self._client.request("POST", "/vedic/prashna/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def prashna_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: number to sign (POST /vedic/prashna/number)"""
+        return self._client.request("POST", "/vedic/prashna/number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def remedies_by_dosha_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies for one dosha (GET /vedic/remedies/by-dosha)"""
+        return self._client.request("GET", "/vedic/remedies/by-dosha", params=params, headers=headers)
+
+    def remedies_by_graha_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies for one graha (GET /vedic/remedies/by-graha)"""
+        return self._client.request("GET", "/vedic/remedies/by-graha", params=params, headers=headers)
+
+    def remedies_by_type_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies of one type (GET /vedic/remedies/by-type)"""
+        return self._client.request("GET", "/vedic/remedies/by-type", params=params, headers=headers)
+
+    def remedies_catalogue_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies catalogue (upaya) (GET /vedic/remedies/catalogue)"""
+        return self._client.request("GET", "/vedic/remedies/catalogue", params=params, headers=headers)
+
+    def remedies_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Remedies for a birth chart (POST /vedic/remedies/chart)"""
+        return self._client.request("POST", "/vedic/remedies/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def shadbala_cheshta(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Cheshta (motional) (POST /vedic/shadbala/cheshta)"""
@@ -3506,6 +3832,10 @@ class _VedicNamespace:
         """Shadbala: full summary (POST /vedic/shadbala/full)"""
         return self._client.request("POST", "/vedic/shadbala/full", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def shadbala_ishta_kashta(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Shadbala: Ishta and Kashta phala (POST /vedic/shadbala/ishta-kashta)"""
+        return self._client.request("POST", "/vedic/shadbala/ishta-kashta", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def shadbala_kala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Kala (temporal) (POST /vedic/shadbala/kala)"""
         return self._client.request("POST", "/vedic/shadbala/kala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -3517,6 +3847,38 @@ class _VedicNamespace:
     def shadbala_sthana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Sthana (positional) (POST /vedic/shadbala/sthana)"""
         return self._client.request("POST", "/vedic/shadbala/sthana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_all(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: all areas (POST /vedic/timing/all)"""
+        return self._client.request("POST", "/vedic/timing/all", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_career(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: career (POST /vedic/timing/career)"""
+        return self._client.request("POST", "/vedic/timing/career", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_children(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: children (POST /vedic/timing/children)"""
+        return self._client.request("POST", "/vedic/timing/children", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_education(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: education (POST /vedic/timing/education)"""
+        return self._client.request("POST", "/vedic/timing/education", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_foreign(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: foreign travel and settlement (POST /vedic/timing/foreign)"""
+        return self._client.request("POST", "/vedic/timing/foreign", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_marriage(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: marriage (POST /vedic/timing/marriage)"""
+        return self._client.request("POST", "/vedic/timing/marriage", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def timing_property(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: property and vehicles (POST /vedic/timing/property)"""
+        return self._client.request("POST", "/vedic/timing/property", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def upagrahas(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Upagrahas: Dhuma to Upaketu, Kala to Gulika, Mandi (POST /vedic/upagrahas)"""
+        return self._client.request("POST", "/vedic/upagrahas", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def varga_d1(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Varga D1: Rashi (POST /vedic/varga/D1)"""
@@ -3622,6 +3984,10 @@ class _VedicNamespace:
         """Yogas: Adhi (POST /vedic/yogas/parashara/adhi)"""
         return self._client.request("POST", "/vedic/yogas/parashara/adhi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    def yogas_parashara_chandra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yogas: Chandra (Sunapha, Anapha, Durudhara, Kemadruma) (POST /vedic/yogas/parashara/chandra)"""
+        return self._client.request("POST", "/vedic/yogas/parashara/chandra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     def yogas_parashara_dhana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Yogas: Dhana (wealth) (POST /vedic/yogas/parashara/dhana)"""
         return self._client.request("POST", "/vedic/yogas/parashara/dhana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -3645,6 +4011,10 @@ class _VedicNamespace:
     def yogas_parashara_raja(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Yogas: Raja (royal) (POST /vedic/yogas/parashara/raja)"""
         return self._client.request("POST", "/vedic/yogas/parashara/raja", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def yogas_parashara_surya(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yogas: Surya (Vesi, Vasi, Ubhayachari) (POST /vedic/yogas/parashara/surya)"""
+        return self._client.request("POST", "/vedic/yogas/parashara/surya", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _VedicDivisionalNamespace:
@@ -3728,6 +4098,14 @@ class _WellnessNamespace:
     def biorhythm(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Biorhythm (JSON) (POST /wellness/biorhythm)"""
         return self._client.request("POST", "/wellness/biorhythm", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def biorhythm_best_days(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Biorhythm Best Days (POST /wellness/biorhythm/best-days)"""
+        return self._client.request("POST", "/wellness/biorhythm/best-days", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    def biorhythm_compatibility(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Biorhythm Compatibility (POST /wellness/biorhythm/compatibility)"""
+        return self._client.request("POST", "/wellness/biorhythm/compatibility", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     def crystals(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Healing Crystals by Sign (POST /wellness/crystals)"""
@@ -4583,6 +4961,10 @@ class _EsotericAsyncNamespace:
         """Dream Symbol Dictionary (GET /esoteric/dreams)"""
         return await self._client.request("GET", "/esoteric/dreams", params=params, headers=headers)
 
+    async def dreams_journal(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dream Journal Analysis (POST /esoteric/dreams/journal)"""
+        return await self._client.request("POST", "/esoteric/dreams/journal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def dreams_recurring_themes_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
         """Recurring Dream Themes (GET /esoteric/dreams/recurring-themes)"""
         return await self._client.request("GET", "/esoteric/dreams/recurring-themes", params=params, headers=headers)
@@ -4762,6 +5144,27 @@ class _GauquelinSectorsAsyncNamespace:
     async def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Gauquelin Sectors (POST /gauquelin-sectors)"""
         return await self._client.request("POST", "/gauquelin-sectors", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+
+class _GeoAsyncNamespace:
+    """Async namespace for `geo.*` endpoints."""
+
+    __slots__ = ("_client",)
+
+    def __init__(self, client: AsyncAstroway) -> None:
+        self._client = client
+
+    async def reverse_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Nearest place to coordinates (GET /geo/reverse)"""
+        return await self._client.request("GET", "/geo/reverse", params=params, headers=headers)
+
+    async def search_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Place search (GET /geo/search)"""
+        return await self._client.request("GET", "/geo/search", params=params, headers=headers)
+
+    async def timezone_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Time zone and UTC offset at a point (GET /geo/timezone)"""
+        return await self._client.request("GET", "/geo/timezone", params=params, headers=headers)
 
 
 class _GeodeticAsyncNamespace:
@@ -5237,6 +5640,10 @@ class _IchingAsyncNamespace:
         """By Question (POST /iching/by-question)"""
         return await self._client.request("POST", "/iching/by-question", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def compatibility(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hexagram Compatibility (POST /iching/compatibility)"""
+        return await self._client.request("POST", "/iching/compatibility", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """I Ching Hexagram (DEPRECATED: use /iching/throw-coins) (POST /iching)"""
         return await self._client.request("POST", "/iching", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5245,13 +5652,33 @@ class _IchingAsyncNamespace:
         """Daily I Ching (POST /iching/daily)"""
         return await self._client.request("POST", "/iching/daily", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def plum_blossom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Plum Blossom (Mei Hua) Cast (POST /iching/plum-blossom)"""
+        return await self._client.request("POST", "/iching/plum-blossom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def reading(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """I Ching Reading (Legge text) (POST /iching/reading)"""
+        return await self._client.request("POST", "/iching/reading", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def throw_coins(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Throw Coins (POST /iching/throw-coins)"""
         return await self._client.request("POST", "/iching/throw-coins", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def trigram_analysis(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Trigram Analysis (POST /iching/trigram-analysis)"""
+        return await self._client.request("POST", "/iching/trigram-analysis", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def trigrams_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """The Eight Trigrams (GET /iching/trigrams)"""
+        return await self._client.request("GET", "/iching/trigrams", params=params, headers=headers)
+
     async def with_changing_lines(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """With Changing Lines (POST /iching/with-changing-lines)"""
         return await self._client.request("POST", "/iching/with-changing-lines", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def yearly(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yearly Hexagram (POST /iching/yearly)"""
+        return await self._client.request("POST", "/iching/yearly", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _IngressesAsyncNamespace:
@@ -5684,6 +6111,10 @@ class _NumerologyAsyncNamespace:
         """Soul Urge / Heart's Desire (chaldean) (POST /numerology/chaldean/soul-urge)"""
         return await self._client.request("POST", "/numerology/chaldean/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def house_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """House number numerology (POST /numerology/house-number)"""
+        return await self._client.request("POST", "/numerology/house-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def kabbalistic_balance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Balance (kabbalistic) (POST /numerology/kabbalistic/balance)"""
         return await self._client.request("POST", "/numerology/kabbalistic/balance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5772,6 +6203,18 @@ class _NumerologyAsyncNamespace:
         """Soul Urge / Heart's Desire (kabbalistic-strict) (POST /numerology/kabbalistic-strict/soul-urge)"""
         return await self._client.request("POST", "/numerology/kabbalistic-strict/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def lo_shu_grid(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lo Shu grid (POST /numerology/lo-shu-grid)"""
+        return await self._client.request("POST", "/numerology/lo-shu-grid", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def mobile_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Mobile number numerology (POST /numerology/mobile-number)"""
+        return await self._client.request("POST", "/numerology/mobile-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def name_correction(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Name correction (Chaldean and Cheiro) (POST /numerology/name-correction)"""
+        return await self._client.request("POST", "/numerology/name-correction", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def pythagorean_balance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Balance (pythagorean) (POST /numerology/pythagorean/balance)"""
         return await self._client.request("POST", "/numerology/pythagorean/balance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -5859,6 +6302,10 @@ class _NumerologyAsyncNamespace:
     async def vedic_soul_urge(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Soul Urge / Heart's Desire (vedic) (POST /numerology/vedic/soul-urge)"""
         return await self._client.request("POST", "/numerology/vedic/soul-urge", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def vehicle_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vehicle number numerology (POST /numerology/vehicle-number)"""
+        return await self._client.request("POST", "/numerology/vehicle-number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _PalmistryAsyncNamespace:
@@ -6258,6 +6705,10 @@ class _RenderAsyncNamespace:
         """Tri-Wheel (SVG) (POST /render/tri-wheel)"""
         return await self._client.request("POST", "/render/tri-wheel", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def vastu(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vastu overlay SVG (POST /render/vastu)"""
+        return await self._client.request("POST", "/render/vastu", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def wheel_vedic_east(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Vedic Wheel: East Indian (SVG) (POST /render/wheel-vedic-east)"""
         return await self._client.request("POST", "/render/wheel-vedic-east", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -6303,6 +6754,10 @@ class _ReportsAsyncNamespace:
         """AI Year-Ahead Narrative (POST /reports/ai/year-ahead-narrative)"""
         return await self._client.request("POST", "/reports/ai/year-ahead-narrative", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def bazi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate BaZi Report (PDF or HTML) (POST /reports/bazi)"""
+        return await self._client.request("POST", "/reports/bazi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def business(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Business Astrology Report (PDF or HTML) (POST /reports/business)"""
         return await self._client.request("POST", "/reports/business", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -6314,6 +6769,10 @@ class _ReportsAsyncNamespace:
     async def child(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Child Astrology Report (PDF or HTML) (POST /reports/child)"""
         return await self._client.request("POST", "/reports/child", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def chinese_year(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Chinese Year Forecast (PDF or HTML) (POST /reports/chinese-year)"""
+        return await self._client.request("POST", "/reports/chinese-year", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def gemstone(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Gemstone Report (PDF or HTML) (POST /reports/gemstone)"""
@@ -6330,6 +6789,10 @@ class _ReportsAsyncNamespace:
     async def human_design(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Human Design Report (PDF or HTML) (POST /reports/human-design)"""
         return await self._client.request("POST", "/reports/human-design", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def kundli_matching(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Kundli Matching Report (PDF or HTML) (POST /reports/kundli-matching)"""
+        return await self._client.request("POST", "/reports/kundli-matching", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def lal_kitab(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Lal Kitab Report (PDF or HTML) (POST /reports/lal-kitab)"""
@@ -6351,6 +6814,10 @@ class _ReportsAsyncNamespace:
         """Generate Natal Report (PDF or HTML) (POST /reports/natal)"""
         return await self._client.request("POST", "/reports/natal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def numerology(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Numerology Report (PDF or HTML) (POST /reports/numerology)"""
+        return await self._client.request("POST", "/reports/numerology", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def relocation(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Relocation Report (PDF or HTML) (POST /reports/relocation)"""
         return await self._client.request("POST", "/reports/relocation", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -6370,6 +6837,10 @@ class _ReportsAsyncNamespace:
     async def transit_yearly(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Year-Ahead Transit (PDF or HTML) (POST /reports/transit-yearly)"""
         return await self._client.request("POST", "/reports/transit-yearly", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def vastu(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Generate Vastu Report (PDF or HTML) (POST /reports/vastu)"""
+        return await self._client.request("POST", "/reports/vastu", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def vedic_kundli(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Generate Vedic Kundli (PDF or HTML) (POST /reports/vedic-kundli)"""
@@ -6397,13 +6868,25 @@ class _RunesAsyncNamespace:
     def __init__(self, client: AsyncAstroway) -> None:
         self._client = client
 
+    async def bind_rune(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Bind Rune (POST /runes/bind-rune)"""
+        return await self._client.request("POST", "/runes/bind-rune", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def by_zodiac(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Rune by Zodiac (POST /runes/by-zodiac)"""
         return await self._client.request("POST", "/runes/by-zodiac", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def calendar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Runic Calendar (runstaff) (POST /runes/calendar)"""
+        return await self._client.request("POST", "/runes/calendar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def compute(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Elder Futhark List (POST /runes)"""
         return await self._client.request("POST", "/runes", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def five(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Five-Rune Cross (POST /runes/five)"""
+        return await self._client.request("POST", "/runes/five", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def nine(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """9-Rune Cast (POST /runes/nine)"""
@@ -6577,6 +7060,10 @@ class _TarotAsyncNamespace:
         """Lenormand: All Cards (GET /tarot/lenormand/cards)"""
         return await self._client.request("GET", "/tarot/lenormand/cards", params=params, headers=headers)
 
+    async def lenormand_combination(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lenormand: Pair Combination (POST /tarot/lenormand/combination)"""
+        return await self._client.request("POST", "/tarot/lenormand/combination", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def lenormand_daily(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Daily Cards (POST /tarot/lenormand/daily)"""
         return await self._client.request("POST", "/tarot/lenormand/daily", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -6588,6 +7075,10 @@ class _TarotAsyncNamespace:
     async def lenormand_draw_celtic_cross_lenormand(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Celtic Cross (POST /tarot/lenormand/draw/celtic-cross-lenormand)"""
         return await self._client.request("POST", "/tarot/lenormand/draw/celtic-cross-lenormand", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def lenormand_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Lenormand: Custom Line (POST /tarot/lenormand/draw/custom)"""
+        return await self._client.request("POST", "/tarot/lenormand/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def lenormand_draw_grand_tableau(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Lenormand: Grand Tableau (POST /tarot/lenormand/draw/grand-tableau)"""
@@ -6636,6 +7127,10 @@ class _TarotAsyncNamespace:
     async def marseille_draw_cross(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Marseille: Tirage Réduit (Jodorowsky Reduced Cross) (POST /tarot/marseille/draw/cross)"""
         return await self._client.request("POST", "/tarot/marseille/draw/cross", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def marseille_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Marseille: Custom Spread (POST /tarot/marseille/draw/custom)"""
+        return await self._client.request("POST", "/tarot/marseille/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def marseille_draw_decision(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Marseille: Yes/No (POST /tarot/marseille/draw/decision)"""
@@ -6724,6 +7219,10 @@ class _TarotAsyncNamespace:
     async def rider_waite_draw_chakra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """RWS: Chakra (POST /tarot/rider-waite/draw/chakra)"""
         return await self._client.request("POST", "/tarot/rider-waite/draw/chakra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def rider_waite_draw_custom(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """RWS: Custom Spread (POST /tarot/rider-waite/draw/custom)"""
+        return await self._client.request("POST", "/tarot/rider-waite/draw/custom", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def rider_waite_draw_decision(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """RWS: Yes/No (POST /tarot/rider-waite/draw/decision)"""
@@ -6862,6 +7361,39 @@ class _TranslateAsyncNamespace:
         return await self._client.request("GET", "/translate/languages", params=params, headers=headers)
 
 
+class _VastuAsyncNamespace:
+    """Async namespace for `vastu.*` endpoints."""
+
+    __slots__ = ("_client",)
+
+    def __init__(self, client: AsyncAstroway) -> None:
+        self._client = client
+
+    async def directions(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """The eight directions (POST /vastu/directions)"""
+        return await self._client.request("POST", "/vastu/directions", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def entrance(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Main door pada and its result (POST /vastu/entrance)"""
+        return await self._client.request("POST", "/vastu/entrance", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def mandala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Vastu Purusha Mandala (81 padas) (POST /vastu/mandala)"""
+        return await self._client.request("POST", "/vastu/mandala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def plan(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Floor plan to verdicts (POST /vastu/plan)"""
+        return await self._client.request("POST", "/vastu/plan", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def rooms(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Room placement and score (POST /vastu/rooms)"""
+        return await self._client.request("POST", "/vastu/rooms", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def zones(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """The 8, 16 or 32 zones (POST /vastu/zones)"""
+        return await self._client.request("POST", "/vastu/zones", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+
 class _VedicAsyncNamespace:
     """Async namespace for `vedic.*` endpoints."""
 
@@ -6870,9 +7402,37 @@ class _VedicAsyncNamespace:
     def __init__(self, client: AsyncAstroway) -> None:
         self._client = client
 
+    async def ashtakavarga_prastara(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Ashtakavarga: Prastara (contributor table) (POST /vedic/ashtakavarga/prastara)"""
+        return await self._client.request("POST", "/vedic/ashtakavarga/prastara", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def ashtakavarga_shodhana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Ashtakavarga: Trikona and Ekadhipatya shodhana, pinda (POST /vedic/ashtakavarga/shodhana)"""
+        return await self._client.request("POST", "/vedic/ashtakavarga/shodhana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def bhavabala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Bhava Bala: house strength (POST /vedic/bhavabala)"""
         return await self._client.request("POST", "/vedic/bhavabala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def calendar_festivals(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: festivals for a year and place (POST /vedic/calendar/festivals)"""
+        return await self._client.request("POST", "/vedic/calendar/festivals", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def calendar_months(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: lunar months, adhika and kshaya, eras (POST /vedic/calendar/months)"""
+        return await self._client.request("POST", "/vedic/calendar/months", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def calendar_regional_date(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Regional calendar: convert a Gregorian date (POST /vedic/calendar/regional/date)"""
+        return await self._client.request("POST", "/vedic/calendar/regional/date", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def calendar_regional_months(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Regional calendar: month boundaries for a year (POST /vedic/calendar/regional/months)"""
+        return await self._client.request("POST", "/vedic/calendar/regional/months", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def calendar_vrats(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Hindu calendar: vrats (Ekadashi with parana, Pradosh, Sankashti, Purnima, Amavasya, Masik Shivaratri) (POST /vedic/calendar/vrats)"""
+        return await self._client.request("POST", "/vedic/calendar/vrats", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def compatibility_ashtakoot(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Ashtakoot Guna Milan (8-fold 36-point) (POST /vedic/compatibility/ashtakoot)"""
@@ -6882,9 +7442,25 @@ class _VedicAsyncNamespace:
         """Compatibility: Bhrigu-match (7H placement) (POST /vedic/compatibility/bhrigu-match)"""
         return await self._client.request("POST", "/vedic/compatibility/bhrigu-match", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def compatibility_bulk(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: bulk matching (1 against up to 100) (POST /vedic/compatibility/bulk)"""
+        return await self._client.request("POST", "/vedic/compatibility/bulk", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_couple_report(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: unified couple report (POST /vedic/compatibility/couple-report)"""
+        return await self._client.request("POST", "/vedic/compatibility/couple-report", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_dasha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: Dasha (concurrent Vimshottari) (POST /vedic/compatibility/dasha)"""
+        return await self._client.request("POST", "/vedic/compatibility/dasha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def compatibility_dashakoota(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Dashakoota (10-fold 39-point) (POST /vedic/compatibility/dashakoota)"""
         return await self._client.request("POST", "/vedic/compatibility/dashakoota", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_dosha_cancellation(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: dosha cancellation (Mangal, Nadi, Bhakoot) (POST /vedic/compatibility/dosha-cancellation)"""
+        return await self._client.request("POST", "/vedic/compatibility/dosha-cancellation", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def compatibility_full(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Parashara full report (POST /vedic/compatibility/full)"""
@@ -6897,6 +7473,30 @@ class _VedicAsyncNamespace:
     async def compatibility_manglik_check(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Compatibility: Manglik check (single chart) (POST /vedic/compatibility/manglik-check)"""
         return await self._client.request("POST", "/vedic/compatibility/manglik-check", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_navamsa(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Compatibility: Navamsa (D9) (POST /vedic/compatibility/navamsa)"""
+        return await self._client.request("POST", "/vedic/compatibility/navamsa", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_porutham(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: South Indian 10 factors (POST /vedic/compatibility/porutham)"""
+        return await self._client.request("POST", "/vedic/compatibility/porutham", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_porutham_mahendra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Mahendram (POST /vedic/compatibility/porutham/mahendra)"""
+        return await self._client.request("POST", "/vedic/compatibility/porutham/mahendra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_porutham_rajju(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Rajju (POST /vedic/compatibility/porutham/rajju)"""
+        return await self._client.request("POST", "/vedic/compatibility/porutham/rajju", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_porutham_stree_deergha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Stree Deergham (POST /vedic/compatibility/porutham/stree-deergha)"""
+        return await self._client.request("POST", "/vedic/compatibility/porutham/stree-deergha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def compatibility_porutham_vedha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Porutham: Vedhai (POST /vedic/compatibility/porutham/vedha)"""
+        return await self._client.request("POST", "/vedic/compatibility/porutham/vedha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def dashas_ashtottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Ashtottari Antardasha (POST /vedic/dashas/ashtottari/antar)"""
@@ -6938,6 +7538,26 @@ class _VedicAsyncNamespace:
         """Dashas: Chara Sookshmadasha (POST /vedic/dashas/chara/sookshma)"""
         return await self._client.request("POST", "/vedic/dashas/chara/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def dashas_dwadashottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Antardasha (POST /vedic/dashas/dwadashottari/antar)"""
+        return await self._client.request("POST", "/vedic/dashas/dwadashottari/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_dwadashottari_maha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Mahadasha (POST /vedic/dashas/dwadashottari/maha)"""
+        return await self._client.request("POST", "/vedic/dashas/dwadashottari/maha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_dwadashottari_prana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Pranadasha (POST /vedic/dashas/dwadashottari/prana)"""
+        return await self._client.request("POST", "/vedic/dashas/dwadashottari/prana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_dwadashottari_pratyantar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Pratyantardasha (POST /vedic/dashas/dwadashottari/pratyantar)"""
+        return await self._client.request("POST", "/vedic/dashas/dwadashottari/pratyantar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_dwadashottari_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Dwadashottari Sookshmadasha (POST /vedic/dashas/dwadashottari/sookshma)"""
+        return await self._client.request("POST", "/vedic/dashas/dwadashottari/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def dashas_kalachakra_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Kalachakra Antardasha (POST /vedic/dashas/kalachakra/antar)"""
         return await self._client.request("POST", "/vedic/dashas/kalachakra/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -6957,6 +7577,26 @@ class _VedicAsyncNamespace:
     async def dashas_kalachakra_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Kalachakra Sookshmadasha (POST /vedic/dashas/kalachakra/sookshma)"""
         return await self._client.request("POST", "/vedic/dashas/kalachakra/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_panchottari_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Antardasha (POST /vedic/dashas/panchottari/antar)"""
+        return await self._client.request("POST", "/vedic/dashas/panchottari/antar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_panchottari_maha(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Mahadasha (POST /vedic/dashas/panchottari/maha)"""
+        return await self._client.request("POST", "/vedic/dashas/panchottari/maha", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_panchottari_prana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Pranadasha (POST /vedic/dashas/panchottari/prana)"""
+        return await self._client.request("POST", "/vedic/dashas/panchottari/prana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_panchottari_pratyantar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Pratyantardasha (POST /vedic/dashas/panchottari/pratyantar)"""
+        return await self._client.request("POST", "/vedic/dashas/panchottari/pratyantar", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def dashas_panchottari_sookshma(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Dashas: Panchottari Sookshmadasha (POST /vedic/dashas/panchottari/sookshma)"""
+        return await self._client.request("POST", "/vedic/dashas/panchottari/sookshma", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def dashas_shatabdika_antar(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Dashas: Shatabdika Antardasha (POST /vedic/dashas/shatabdika/antar)"""
@@ -7255,7 +7895,7 @@ class _VedicAsyncNamespace:
         return await self._client.request("POST", "/vedic/kp/ruling-planets", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def kp_significators(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
-        """KP: Significators (primary/secondary/tertiary) (POST /vedic/kp/significators)"""
+        """KP: Significators (four levels) (POST /vedic/kp/significators)"""
         return await self._client.request("POST", "/vedic/kp/significators", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def kp_sub_lords(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
@@ -7346,6 +7986,10 @@ class _VedicAsyncNamespace:
         """Muhurat: Marriage (Vivah) (POST /vedic/muhurat/marriage)"""
         return await self._client.request("POST", "/vedic/muhurat/marriage", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def muhurat_month(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Muhurat: month view for one ceremony (POST /vedic/muhurat/month)"""
+        return await self._client.request("POST", "/vedic/muhurat/month", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def muhurat_name_change(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Muhurat: Name change (POST /vedic/muhurat/name-change)"""
         return await self._client.request("POST", "/vedic/muhurat/name-change", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -7370,13 +8014,33 @@ class _VedicAsyncNamespace:
         """Muhurat: Vehicle purchase (POST /vedic/muhurat/vehicle-purchase)"""
         return await self._client.request("POST", "/vedic/muhurat/vehicle-purchase", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def panchang_chandra_bala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandra Bala for a person (POST /vedic/panchang/chandra-bala)"""
+        return await self._client.request("POST", "/vedic/panchang/chandra-bala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def panchang_chandrashtama(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandrashtama for a person (POST /vedic/panchang/chandrashtama)"""
+        return await self._client.request("POST", "/vedic/panchang/chandrashtama", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def panchang_chandrashtama_day(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Chandrashtama of the day (POST /vedic/panchang/chandrashtama/day)"""
+        return await self._client.request("POST", "/vedic/panchang/chandrashtama/day", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def panchang_choghadia(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Choghadia (POST /vedic/panchang/choghadia)"""
         return await self._client.request("POST", "/vedic/panchang/choghadia", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def panchang_disha_shool(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Disha Shool (POST /vedic/panchang/disha-shool)"""
+        return await self._client.request("POST", "/vedic/panchang/disha-shool", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def panchang_full(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: full (POST /vedic/panchang/full)"""
         return await self._client.request("POST", "/vedic/panchang/full", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def panchang_gowri(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Gowri Panchangam (Gowri Nalla Neram) (POST /vedic/panchang/gowri)"""
+        return await self._client.request("POST", "/vedic/panchang/gowri", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def panchang_hora(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Hora (POST /vedic/panchang/hora)"""
@@ -7390,9 +8054,17 @@ class _VedicAsyncNamespace:
         """Panchang: Nakshatra of Day (POST /vedic/panchang/nakshatra-of-day)"""
         return await self._client.request("POST", "/vedic/panchang/nakshatra-of-day", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def panchang_pancha_pakshi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Pancha Pakshi (five birds) (POST /vedic/panchang/pancha-pakshi)"""
+        return await self._client.request("POST", "/vedic/panchang/pancha-pakshi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def panchang_rahu_kaal(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Rahu Kaal block (POST /vedic/panchang/rahu-kaal)"""
         return await self._client.request("POST", "/vedic/panchang/rahu-kaal", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def panchang_tara_bala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Panchang: Tara Bala for a person (POST /vedic/panchang/tara-bala)"""
+        return await self._client.request("POST", "/vedic/panchang/tara-bala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def panchang_tithi(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Tithi (POST /vedic/panchang/tithi)"""
@@ -7401,6 +8073,38 @@ class _VedicAsyncNamespace:
     async def panchang_yoga(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Panchang: Yoga (POST /vedic/panchang/yoga)"""
         return await self._client.request("POST", "/vedic/panchang/yoga", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def prashna_analysis(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: yes/no indicators (POST /vedic/prashna/analysis)"""
+        return await self._client.request("POST", "/vedic/prashna/analysis", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def prashna_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: chart of the question (POST /vedic/prashna/chart)"""
+        return await self._client.request("POST", "/vedic/prashna/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def prashna_number(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Prashna: number to sign (POST /vedic/prashna/number)"""
+        return await self._client.request("POST", "/vedic/prashna/number", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def remedies_by_dosha_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies for one dosha (GET /vedic/remedies/by-dosha)"""
+        return await self._client.request("GET", "/vedic/remedies/by-dosha", params=params, headers=headers)
+
+    async def remedies_by_graha_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies for one graha (GET /vedic/remedies/by-graha)"""
+        return await self._client.request("GET", "/vedic/remedies/by-graha", params=params, headers=headers)
+
+    async def remedies_by_type_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies of one type (GET /vedic/remedies/by-type)"""
+        return await self._client.request("GET", "/vedic/remedies/by-type", params=params, headers=headers)
+
+    async def remedies_catalogue_get(self, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None) -> Any:
+        """Remedies catalogue (upaya) (GET /vedic/remedies/catalogue)"""
+        return await self._client.request("GET", "/vedic/remedies/catalogue", params=params, headers=headers)
+
+    async def remedies_chart(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Remedies for a birth chart (POST /vedic/remedies/chart)"""
+        return await self._client.request("POST", "/vedic/remedies/chart", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def shadbala_cheshta(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Cheshta (motional) (POST /vedic/shadbala/cheshta)"""
@@ -7418,6 +8122,10 @@ class _VedicAsyncNamespace:
         """Shadbala: full summary (POST /vedic/shadbala/full)"""
         return await self._client.request("POST", "/vedic/shadbala/full", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def shadbala_ishta_kashta(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Shadbala: Ishta and Kashta phala (POST /vedic/shadbala/ishta-kashta)"""
+        return await self._client.request("POST", "/vedic/shadbala/ishta-kashta", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def shadbala_kala(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Kala (temporal) (POST /vedic/shadbala/kala)"""
         return await self._client.request("POST", "/vedic/shadbala/kala", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -7429,6 +8137,38 @@ class _VedicAsyncNamespace:
     async def shadbala_sthana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Shadbala: Sthana (positional) (POST /vedic/shadbala/sthana)"""
         return await self._client.request("POST", "/vedic/shadbala/sthana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_all(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: all areas (POST /vedic/timing/all)"""
+        return await self._client.request("POST", "/vedic/timing/all", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_career(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: career (POST /vedic/timing/career)"""
+        return await self._client.request("POST", "/vedic/timing/career", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_children(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: children (POST /vedic/timing/children)"""
+        return await self._client.request("POST", "/vedic/timing/children", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_education(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: education (POST /vedic/timing/education)"""
+        return await self._client.request("POST", "/vedic/timing/education", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_foreign(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: foreign travel and settlement (POST /vedic/timing/foreign)"""
+        return await self._client.request("POST", "/vedic/timing/foreign", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_marriage(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: marriage (POST /vedic/timing/marriage)"""
+        return await self._client.request("POST", "/vedic/timing/marriage", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def timing_property(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Life-area timing: property and vehicles (POST /vedic/timing/property)"""
+        return await self._client.request("POST", "/vedic/timing/property", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def upagrahas(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Upagrahas: Dhuma to Upaketu, Kala to Gulika, Mandi (POST /vedic/upagrahas)"""
+        return await self._client.request("POST", "/vedic/upagrahas", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def varga_d1(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Varga D1: Rashi (POST /vedic/varga/D1)"""
@@ -7534,6 +8274,10 @@ class _VedicAsyncNamespace:
         """Yogas: Adhi (POST /vedic/yogas/parashara/adhi)"""
         return await self._client.request("POST", "/vedic/yogas/parashara/adhi", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
+    async def yogas_parashara_chandra(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yogas: Chandra (Sunapha, Anapha, Durudhara, Kemadruma) (POST /vedic/yogas/parashara/chandra)"""
+        return await self._client.request("POST", "/vedic/yogas/parashara/chandra", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
     async def yogas_parashara_dhana(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Yogas: Dhana (wealth) (POST /vedic/yogas/parashara/dhana)"""
         return await self._client.request("POST", "/vedic/yogas/parashara/dhana", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
@@ -7557,6 +8301,10 @@ class _VedicAsyncNamespace:
     async def yogas_parashara_raja(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Yogas: Raja (royal) (POST /vedic/yogas/parashara/raja)"""
         return await self._client.request("POST", "/vedic/yogas/parashara/raja", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def yogas_parashara_surya(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Yogas: Surya (Vesi, Vasi, Ubhayachari) (POST /vedic/yogas/parashara/surya)"""
+        return await self._client.request("POST", "/vedic/yogas/parashara/surya", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
 
 class _VedicDivisionalAsyncNamespace:
@@ -7640,6 +8388,14 @@ class _WellnessAsyncNamespace:
     async def biorhythm(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Biorhythm (JSON) (POST /wellness/biorhythm)"""
         return await self._client.request("POST", "/wellness/biorhythm", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def biorhythm_best_days(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Biorhythm Best Days (POST /wellness/biorhythm/best-days)"""
+        return await self._client.request("POST", "/wellness/biorhythm/best-days", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
+
+    async def biorhythm_compatibility(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
+        """Biorhythm Compatibility (POST /wellness/biorhythm/compatibility)"""
+        return await self._client.request("POST", "/wellness/biorhythm/compatibility", body=body, params=params, headers=headers, idempotency_key=idempotency_key)
 
     async def crystals(self, body: Any = None, *, params: Mapping[str, Any] | None = None, headers: Mapping[str, str] | None = None, idempotency_key: str | None = None) -> Any:
         """Healing Crystals by Sign (POST /wellness/crystals)"""
@@ -7878,6 +8634,7 @@ def _attach_sync(client: Astroway) -> None:
     client.fixed_stars = _FixedStarsNamespace(client)  # type: ignore[attr-defined]
     client.forecast_calendar = _ForecastCalendarNamespace(client)  # type: ignore[attr-defined]
     client.gauquelin_sectors = _GauquelinSectorsNamespace(client)  # type: ignore[attr-defined]
+    client.geo = _GeoNamespace(client)  # type: ignore[attr-defined]
     client.geodetic = _GeodeticNamespace(client)  # type: ignore[attr-defined]
     client.geomancy = _GeomancyNamespace(client)  # type: ignore[attr-defined]
     client.group_synastry = _GroupSynastryNamespace(client)  # type: ignore[attr-defined]
@@ -7944,6 +8701,7 @@ def _attach_sync(client: Astroway) -> None:
     client.transit_calendar = _TransitCalendarNamespace(client)  # type: ignore[attr-defined]
     client.transits = _TransitsNamespace(client)  # type: ignore[attr-defined]
     client.translate = _TranslateNamespace(client)  # type: ignore[attr-defined]
+    client.vastu = _VastuNamespace(client)  # type: ignore[attr-defined]
     client.vedic = _VedicNamespace(client)  # type: ignore[attr-defined]
     client.vedic_divisional = _VedicDivisionalNamespace(client)  # type: ignore[attr-defined]
     client.webhooks = _WebhooksNamespace(client)  # type: ignore[attr-defined]
@@ -7993,6 +8751,7 @@ def _attach_async(client: AsyncAstroway) -> None:
     client.fixed_stars = _FixedStarsAsyncNamespace(client)  # type: ignore[attr-defined]
     client.forecast_calendar = _ForecastCalendarAsyncNamespace(client)  # type: ignore[attr-defined]
     client.gauquelin_sectors = _GauquelinSectorsAsyncNamespace(client)  # type: ignore[attr-defined]
+    client.geo = _GeoAsyncNamespace(client)  # type: ignore[attr-defined]
     client.geodetic = _GeodeticAsyncNamespace(client)  # type: ignore[attr-defined]
     client.geomancy = _GeomancyAsyncNamespace(client)  # type: ignore[attr-defined]
     client.group_synastry = _GroupSynastryAsyncNamespace(client)  # type: ignore[attr-defined]
@@ -8059,6 +8818,7 @@ def _attach_async(client: AsyncAstroway) -> None:
     client.transit_calendar = _TransitCalendarAsyncNamespace(client)  # type: ignore[attr-defined]
     client.transits = _TransitsAsyncNamespace(client)  # type: ignore[attr-defined]
     client.translate = _TranslateAsyncNamespace(client)  # type: ignore[attr-defined]
+    client.vastu = _VastuAsyncNamespace(client)  # type: ignore[attr-defined]
     client.vedic = _VedicAsyncNamespace(client)  # type: ignore[attr-defined]
     client.vedic_divisional = _VedicDivisionalAsyncNamespace(client)  # type: ignore[attr-defined]
     client.webhooks = _WebhooksAsyncNamespace(client)  # type: ignore[attr-defined]

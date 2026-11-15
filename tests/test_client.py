@@ -354,3 +354,54 @@ async def test_async_natal_texts_joins_keys_with_commas_and_sends_lang() -> None
     assert inner.last_request.url.params["lang"] == "de"
     assert result.texts == {}
     assert result.missing == ["ascendant.leo"]
+
+
+# ─── auth.keys.me ─────────────────────────────────────────────────
+
+_KEY_INFO = {
+    "key_prefix": "aw_live_a3f...",
+    "plan": "indie",
+    "credits_remaining": 18432,
+    "credits_total_this_period": 50000,
+    "period_end": "2026-06-01T00:00:00.000Z",
+    "status": "active",
+    "domain": "example.com",
+    "domain_bound_at": "2026-05-14T18:22:00.000Z",
+    "created_at": "2026-05-12T08:00:00.000Z",
+    "referrer_source": "wp_plugin",
+}
+
+
+def test_auth_keys_me_sends_get_and_unwraps_data() -> None:
+    inner = _RecordingTransport(_ok_response(_KEY_INFO))
+    aw = Astroway(api_key="aw_test_x", transport=inner)
+    result = aw.auth.keys.me()
+    aw.close()
+
+    assert inner.last_request is not None
+    assert inner.last_request.method == "GET"
+    assert inner.last_request.url.path.endswith("/v1/auth/keys/me")
+    assert inner.last_request.content == b""
+    assert inner.last_request.headers["x-api-key"] == "aw_test_x"
+    assert result == _KEY_INFO
+
+
+@pytest.mark.asyncio
+async def test_async_auth_keys_me_sends_get() -> None:
+    inner = _RecordingAsyncTransport(_ok_response(_KEY_INFO))
+    async with AsyncAstroway(api_key="aw_test_x", transport=inner) as aw:
+        result = await aw.auth.keys.me()
+    assert inner.last_request is not None
+    assert inner.last_request.method == "GET"
+    assert inner.last_request.url.path.endswith("/v1/auth/keys/me")
+    assert result["plan"] == "indie"
+
+
+def test_auth_keys_me_raises_authentication_error_on_401() -> None:
+    from astroway import AuthenticationError
+
+    inner = _RecordingTransport(_error_response(401, "INVALID_API_KEY", "Invalid API key"))
+    aw = Astroway(api_key="aw_test_bad", transport=inner)
+    with pytest.raises(AuthenticationError):
+        aw.auth.keys.me()
+    aw.close()

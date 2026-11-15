@@ -57,7 +57,7 @@ def test_html_widgets_and_keyless_mirror_stay_out() -> None:
     assert not hasattr(aw, "embed")
     assert not hasattr(aw, "public")
     embed_paths = [p for p in SPEC["paths"] if p.startswith("/embed/")]
-    assert len(embed_paths) == 14
+    assert len(embed_paths) == 17
     for p in embed_paths:
         op = SPEC["paths"][p].get("post") or SPEC["paths"][p].get("get")
         assert "application/json" not in op["responses"]["200"]["content"], p

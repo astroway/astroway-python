@@ -297,6 +297,8 @@ class Astroway(_BaseAstroway):
             self._owns_http = True
         from ._namespaces import _attach_sync
         _attach_sync(self)
+        from ._auth import Auth
+        self.auth = Auth(self)
 
     def _send(
         self,
@@ -601,6 +603,8 @@ class AsyncAstroway(_BaseAstroway):
             self._owns_http = True
         from ._namespaces import _attach_async
         _attach_async(self)
+        from ._auth import AsyncAuth
+        self.auth = AsyncAuth(self)
 
     async def _send(
         self,
