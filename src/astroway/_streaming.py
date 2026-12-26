@@ -345,6 +345,8 @@ class AsyncSSEStream:
                 params=self._params or None,
                 headers=headers,
             ) as response:
+                if not response.is_success:
+                    await response.aread()
                 _maybe_classify(response)
                 async for event in parse_sse_async(response):
                     yield event

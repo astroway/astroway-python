@@ -13,6 +13,8 @@ from dataclasses import dataclass
 
 import httpx
 
+from .errors import _QUOTA_CODES
+
 DEFAULT_RETRYABLE: frozenset[int] = frozenset({408, 409, 429, 500, 502, 503, 504})
 
 
@@ -74,6 +76,16 @@ _RetryableExceptions: tuple[type[BaseException], ...] = (
 )
 
 
+def _is_spent_limit(response: httpx.Response) -> bool:
+    """A 429 that means "no credits left": waiting a second does not bring them back."""
+    if response.status_code != 429:
+        return False
+    try:
+        return response.json()["error"]["code"] in _QUOTA_CODES
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 class SyncRetryTransport(httpx.BaseTransport):
     """Wraps a sync transport with retry semantics."""
 
@@ -94,6 +106,8 @@ class SyncRetryTransport(httpx.BaseTransport):
                 # Drain response body before retry — httpx requires this so
                 # the connection can be returned to the pool cleanly.
                 response.read()
+                if _is_spent_limit(response):
+                    return response
                 response.close()
                 retry_after_ms = _parse_retry_after(response.headers.get("retry-after"))
                 delay = retry_after_ms or _jitter_delay_ms(
@@ -134,6 +148,8 @@ class AsyncRetryTransport(httpx.AsyncBaseTransport):
                 ):
                     return response
                 await response.aread()
+                if _is_spent_limit(response):
+                    return response
                 await response.aclose()
                 retry_after_ms = _parse_retry_after(response.headers.get("retry-after"))
                 delay = retry_after_ms or _jitter_delay_ms(

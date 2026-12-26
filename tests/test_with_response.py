@@ -32,6 +32,22 @@ class _AsyncRecorder(httpx.AsyncBaseTransport):
         return self.response
 
 
+class _Counter(_Recorder):
+    calls = 0
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        self.calls += 1
+        return super().handle_request(request)
+
+
+class _AsyncCounter(_AsyncRecorder):
+    calls = 0
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        self.calls += 1
+        return await super().handle_async_request(request)
+
+
 def _ok(data: object, headers: dict[str, str] | None = None) -> httpx.Response:
     return httpx.Response(
         200,
@@ -55,6 +71,30 @@ def test_out_of_credits_code_classifies_as_quota_exceeded() -> None:
     aw = Astroway(api_key="aw_test_x", transport=_Recorder(_err(400, "OUT_OF_CREDITS")), retry={"max_retries": 0})
     with pytest.raises(QuotaExceededError):
         aw.post("/chart", body={})
+
+
+@pytest.mark.parametrize("code", ["CREDITS_EXHAUSTED", "KEY_BUDGET_EXHAUSTED", "SPEND_CAP_REACHED"])
+def test_spent_limits_on_429_classify_as_quota_exceeded(code: str) -> None:
+    transport = _Counter(_err(429, code))
+    with pytest.raises(QuotaExceededError):
+        Astroway(api_key="aw_test_x", transport=transport).post("/chart", body={})
+    assert transport.calls == 1
+
+
+def test_sending_too_fast_is_still_retried() -> None:
+    transport = _Counter(_err(429, "RATE_LIMIT"))
+    with pytest.raises(RateLimitError):
+        Astroway(api_key="aw_test_x", transport=transport, retry={"base_delay_ms": 1}).post("/chart", body={})
+    assert transport.calls == 3
+
+
+@pytest.mark.asyncio
+async def test_async_spent_limit_is_not_retried() -> None:
+    transport = _AsyncCounter(_err(429, "CREDITS_EXHAUSTED"))
+    async with AsyncAstroway(api_key="aw_test_x", transport=transport) as aw:
+        with pytest.raises(QuotaExceededError):
+            await aw.post("/chart", body={})
+    assert transport.calls == 1
 
 
 def test_http_402_classifies_as_quota_exceeded() -> None:
@@ -132,3 +172,16 @@ async def test_async_post_with_response() -> None:
         raw = await aw.post_with_response("/chart", body={})
     assert raw.data == {"v": 3}
     assert raw.request_id == "req_async"
+
+@pytest.mark.asyncio
+async def test_async_stream_refusal_keeps_the_code() -> None:
+    class Unread(httpx.AsyncByteStream):
+        async def __aiter__(self):  # type: ignore[no-untyped-def]
+            yield b'{"ok":false,"error":{"code":"CREDITS_EXHAUSTED","message":"no credits"}}'
+
+    refused = httpx.Response(429, stream=Unread(), headers={"content-type": "application/json"})
+    async with AsyncAstroway(api_key="aw_test_x", transport=_AsyncRecorder(refused), retry={"max_retries": 0}) as aw:
+        with pytest.raises(QuotaExceededError) as e:
+            async for _ in aw.stream_sse("/horoscope/daily", body={}):
+                pass
+    assert e.value.code == "CREDITS_EXHAUSTED"

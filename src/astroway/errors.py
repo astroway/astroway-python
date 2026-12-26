@@ -91,7 +91,7 @@ class RateLimitError(ApiError):
 class QuotaExceededError(ApiError):
     """Account ran out of credits / quota for the current period.
 
-    HTTP 402 or ``code: OUT_OF_CREDITS`` / ``QUOTA_EXCEEDED`` / ``CREDIT_LIMIT_REACHED``.
+    HTTP 402 or ``code: CREDITS_EXHAUSTED`` / ``KEY_BUDGET_EXHAUSTED`` / ``SPEND_CAP_REACHED``.
     Distinct from :class:`RateLimitError` — backing off won't help; you need to top up
     the account or wait until the period resets.
     """
@@ -109,7 +109,10 @@ class InternalServerError(ApiError):
     """HTTP 5xx — server-side failure. Retried by default unless ``retry={"max_retries": 0}``."""
 
 
-_QUOTA_CODES = frozenset({"OUT_OF_CREDITS", "QUOTA_EXCEEDED", "CREDIT_LIMIT_REACHED"})
+_QUOTA_CODES = frozenset({
+    "CREDITS_EXHAUSTED", "KEY_BUDGET_EXHAUSTED", "SPEND_CAP_REACHED",
+    "OUT_OF_CREDITS", "QUOTA_EXCEEDED", "CREDIT_LIMIT_REACHED",
+})
 _CALCULATION_CODES = frozenset({"CALCULATION_ERROR", "EPHEMERIS_ERROR"})
 
 
